@@ -1,5 +1,23 @@
 # Home Assistant Solarman Integration
 
+> ## ℹ️ This is a fork
+>
+> This repository is a fork of **[norberttech/ha-solarman-api](https://github.com/norberttech/ha-solarman-api)**.
+> **All credit for the integration goes to [@norberttech](https://github.com/norberttech)** — the design,
+> the API client, the coordinator and the existing device support are their work.
+>
+> This fork adds **one thing**: support for the `MICRO_INVERTER` device type (balcony solar / micro
+> inverters), which the upstream integration does not yet map to sensors. Everything else is unchanged.
+>
+> If you use a regular string inverter or battery, please use the **upstream repository** instead and
+> report issues there. Please open issues here only if they concern the `MICRO_INVERTER` addition.
+>
+> ### What this fork adds
+> - New device type `MICRO_INVERTER` with 13 sensors derived from `currentData`: AC output power,
+>   daily & total production, total DC input power, per-string DC power/voltage/current, AC voltage,
+>   AC frequency and temperature. Field keys verified against a real 2-MPPT micro-inverter plant.
+
+
 Integration for Solarman solar inverters and battery systems, providing real-time monitoring and control capabilities
 within Home Assistant.
 
@@ -8,7 +26,7 @@ within Home Assistant.
 Before installing, make sure you have a Solarman API Access.
 To get it, you will need to email customerservice@solarmanpv.com and ask for API access.
 
-[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=norberttech&repository=ha-solarman-api&category=integration)
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=turbolooser&repository=ha-solarman-api&category=integration)
 
 Requires [HACS](https://hacs.xyz/) to be installed. After adding, restart Home Assistant and add the integration from
 **Settings -> Devices & services -> Add Integration -> "Solarman API"**.
