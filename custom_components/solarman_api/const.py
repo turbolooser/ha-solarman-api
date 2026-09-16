@@ -39,7 +39,7 @@ CONF_APP_ID: Final = "app_id"
 CONF_APP_SECRET: Final = "app_secret"
 CONF_UPDATE_INTERVAL: Final = "update_interval_minutes"
 
-DeviceTypeLiteral = Literal["INVERTER", "BATTERY", "COLLECTOR"]
+DeviceTypeLiteral = Literal["INVERTER", "MICRO_INVERTER", "BATTERY", "COLLECTOR"]
 
 # Lifetime cumulative energy counters. Solarman occasionally returns 0 for
 # these when the inverter is briefly offline — dropping those 0 readings in
@@ -106,6 +106,12 @@ _TEMPERATURE_C = dict(
     device_class=SensorDeviceClass.TEMPERATURE,
     state_class=SensorStateClass.MEASUREMENT,
     suggested_display_precision=1,
+)
+_FREQUENCY_HZ = dict(
+    native_unit_of_measurement=UnitOfFrequency.HERTZ,
+    device_class=SensorDeviceClass.FREQUENCY,
+    state_class=SensorStateClass.MEASUREMENT,
+    suggested_display_precision=2,
 )
 
 
@@ -500,7 +506,107 @@ BATTERY_SENSORS: Final[tuple[SolarmanSensorDescription, ...]] = (
 )
 
 
+# --- Mikro-Wechselrichter (deviceType MICRO_INVERTER) --------------------------------
+# Feld-Keys aus /device/v1.0/currentData einer Deye/Bosswerk-Mikro-WR-Anlage
+# (2 MPPT-Strings) verifiziert 16.09.2026. Et_ge0 ist bereits in
+# LIFETIME_CUMULATIVE_KEYS erfasst (0-Werte werden im Coordinator gefiltert).
+MICRO_INVERTER_SENSORS: Final[tuple[SolarmanSensorDescription, ...]] = (
+    SolarmanSensorDescription(
+        key="APo_t1",
+        device_type="MICRO_INVERTER",
+        translation_key="ac_output_power",
+        name="AC output power",
+        **_POWER_W,
+    ),
+    SolarmanSensorDescription(
+        key="Etdy_ge0",
+        device_type="MICRO_INVERTER",
+        translation_key="solar_production_today",
+        name="Solar production today",
+        **_ENERGY_KWH_TOTAL,
+    ),
+    SolarmanSensorDescription(
+        key="Et_ge0",
+        device_type="MICRO_INVERTER",
+        translation_key="solar_production_total",
+        name="Solar production total",
+        **_ENERGY_KWH_TOTAL,
+    ),
+    SolarmanSensorDescription(
+        key="DPi_t1",
+        device_type="MICRO_INVERTER",
+        translation_key="dc_input_power",
+        name="Total DC input power",
+        **_POWER_W,
+    ),
+    SolarmanSensorDescription(
+        key="DP1",
+        device_type="MICRO_INVERTER",
+        translation_key="pv1_power",
+        name="PV1 power",
+        **_POWER_W,
+    ),
+    SolarmanSensorDescription(
+        key="DP2",
+        device_type="MICRO_INVERTER",
+        translation_key="pv2_power",
+        name="PV2 power",
+        **_POWER_W,
+    ),
+    SolarmanSensorDescription(
+        key="DV1",
+        device_type="MICRO_INVERTER",
+        translation_key="pv1_voltage",
+        name="PV1 voltage",
+        **_VOLTAGE_V,
+    ),
+    SolarmanSensorDescription(
+        key="DV2",
+        device_type="MICRO_INVERTER",
+        translation_key="pv2_voltage",
+        name="PV2 voltage",
+        **_VOLTAGE_V,
+    ),
+    SolarmanSensorDescription(
+        key="DC1",
+        device_type="MICRO_INVERTER",
+        translation_key="pv1_current",
+        name="PV1 current",
+        **_CURRENT_A,
+    ),
+    SolarmanSensorDescription(
+        key="DC2",
+        device_type="MICRO_INVERTER",
+        translation_key="pv2_current",
+        name="PV2 current",
+        **_CURRENT_A,
+    ),
+    SolarmanSensorDescription(
+        key="AV1",
+        device_type="MICRO_INVERTER",
+        translation_key="ac_voltage",
+        name="AC voltage",
+        **_VOLTAGE_V,
+    ),
+    SolarmanSensorDescription(
+        key="AC_Fo1",
+        device_type="MICRO_INVERTER",
+        translation_key="ac_frequency",
+        name="AC frequency",
+        **_FREQUENCY_HZ,
+    ),
+    SolarmanSensorDescription(
+        key="TEMP_1",
+        device_type="MICRO_INVERTER",
+        translation_key="temperature",
+        name="Temperature",
+        **_TEMPERATURE_C,
+    ),
+)
+
+
 SENSORS_BY_DEVICE_TYPE: Final[dict[str, tuple[SolarmanSensorDescription, ...]]] = {
     "INVERTER": INVERTER_SENSORS,
+    "MICRO_INVERTER": MICRO_INVERTER_SENSORS,
     "BATTERY": BATTERY_SENSORS,
 }
