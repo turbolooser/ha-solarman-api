@@ -42,9 +42,18 @@ the official Solarman API instead of reverse-engineering those devices' local ne
 
 # Tested With
 
+Upstream (by @norberttech):
 - Inverter: HYD 10KTL-3PH
     - Logger: Data Logger Wifi Solarman LSW-3 USB
 - Battery: Pylontech Force_H2 14
+
+This fork adds `MICRO_INVERTER` support, verified against:
+- Micro-inverter: **<!-- TODO: Marke/Modell, z.B. Deye SUN-800 -->** (balcony solar, 2 MPPT strings, ~0.8 kWp)
+    - Reports to Solarman as `deviceType: MICRO_INVERTER`
+    - 13 sensors: AC output power, daily & total production, total DC input power,
+      per-string DC power / voltage / current, AC voltage, AC frequency, temperature
+    - `currentData` field keys: `APo_t1`, `Etdy_ge0`, `Et_ge0`, `DPi_t1`, `DP1/DP2`,
+      `DV1/DV2`, `DC1/DC2`, `AV1`, `AC_Fo1`, `TEMP_1`
 
 > The integration should work with any Solarman device supported by the API, but I only have the above hardware to
 > test with. If you have other Solarman models and want to contribute testing or code, please open an issue or PR!

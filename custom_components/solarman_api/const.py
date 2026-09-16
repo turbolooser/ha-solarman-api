@@ -518,18 +518,14 @@ MICRO_INVERTER_SENSORS: Final[tuple[SolarmanSensorDescription, ...]] = (
         name="AC output power",
         **_POWER_W,
     ),
+    # Der Mikro-WR liefert KEINEN Lebensdauer-Zaehler: Et_ge0 == Etdy_ge0 (Tageswert),
+    # verifiziert 16.09.2026. Daher nur "today"; Gesamt/Monat/Jahr kommen aus der
+    # Langzeitstatistik (utility_meter / importierte Reihe), nicht aus einem Geraetefeld.
     SolarmanSensorDescription(
         key="Etdy_ge0",
         device_type="MICRO_INVERTER",
         translation_key="solar_production_today",
         name="Solar production today",
-        **_ENERGY_KWH_TOTAL,
-    ),
-    SolarmanSensorDescription(
-        key="Et_ge0",
-        device_type="MICRO_INVERTER",
-        translation_key="solar_production_total",
-        name="Solar production total",
         **_ENERGY_KWH_TOTAL,
     ),
     SolarmanSensorDescription(
